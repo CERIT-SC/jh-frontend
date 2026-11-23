@@ -6,7 +6,7 @@
  * (never HTML). Brand slots provide their content to this card too.
  */
 
-import React from "react";
+import React, { useState } from "react";
 import {
   Button,
   Card,
@@ -40,6 +40,12 @@ export interface LoginCardProps {
   links: LoginCardLink[];
   /** Text on the sign-in button. */
   buttonText: string;
+  /**
+   * Image replacing the sign-in button's visible content (the destination
+   * stays `link`); `buttonText` remains its accessible label and the
+   * fallback when the image cannot load.
+   */
+  buttonImage?: LoginContent["button_image"];
   /** Sign-in destination (the route's OAuth login URL). */
   link: string;
 }
@@ -56,11 +62,16 @@ export const LoginCard: React.FC<LoginCardProps> = ({
   info,
   links,
   buttonText,
+  buttonImage,
   link,
 }) => {
   const hasInfo = info !== undefined && info !== null;
   const hasLinks = links.length > 0;
   const hasContent = hasInfo || hasLinks;
+  // The configured image replaces the button's visible content; on a failed
+  // load the classic text button renders instead (never a blank button).
+  const [imageFailed, setImageFailed] = useState(false);
+  const showButtonImage = buttonImage !== undefined && !imageFailed;
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center px-4 py-8">
@@ -128,16 +139,35 @@ export const LoginCard: React.FC<LoginCardProps> = ({
         <Separator className="mx-6 w-auto" />
 
         <CardFooter className="flex flex-col items-center gap-4 px-6 py-6 sm:px-8">
-          <Button
-            size="lg"
-            className="w-full gap-2 text-base whitespace-normal h-auto min-h-12 py-3"
-            onClick={() => {
-              window.location.href = link;
-            }}
-          >
-            <LogIn className="h-5 w-5" />
-            {buttonText}
-          </Button>
+          {showButtonImage ? (
+            <Button
+              size="lg"
+              aria-label={buttonText}
+              className="w-auto max-w-full h-auto min-h-0 self-center p-0 overflow-hidden bg-transparent border-0 shadow-none hover:bg-transparent focus-visible:bg-transparent"
+              onClick={() => {
+                window.location.href = link;
+              }}
+            >
+              {/* Without a dark variant the one image shows in both modes. */}
+              <img
+                src={buttonImage.src}
+                alt={buttonImage.alt}
+                onError={() => setImageFailed(true)}
+                className="block w-auto max-w-full object-contain"
+              />
+            </Button>
+          ) : (
+            <Button
+              size="lg"
+              className="w-full gap-2 text-base whitespace-normal h-auto min-h-12 py-3"
+              onClick={() => {
+                window.location.href = link;
+              }}
+            >
+              <LogIn className="h-5 w-5" />
+              {buttonText}
+            </Button>
+          )}
         </CardFooter>
       </Card>
     </div>

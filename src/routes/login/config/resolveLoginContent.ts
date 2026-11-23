@@ -123,6 +123,16 @@ export function resolveLoginContent(
     content.logo = logo;
   }
 
+  const buttonImage = resolveConfigLogo(
+    value.button_image,
+    pageUrl,
+    "instance.pages.login.button_image",
+    problems,
+  );
+  if (buttonImage) {
+    content.button_image = buttonImage;
+  }
+
   return { content, problems };
 }
 

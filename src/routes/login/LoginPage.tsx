@@ -36,6 +36,7 @@ const LoginPage: React.FC<LoginPageProps> = ({ buttonText, link }) => {
           href: entry.href,
         }))}
         buttonText={login.button_text}
+        buttonImage={login.button_image}
         link={link}
       />
     );

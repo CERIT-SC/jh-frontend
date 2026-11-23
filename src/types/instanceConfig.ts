@@ -36,6 +36,12 @@ export interface InstanceConfig {
      */
     login?: LoginContent;
     /**
+     * Optional image replacing the sign-in button's visible content.
+     * Same rules as the logos; the button keeps its configured destination
+     * and `button_text` remains its accessible label fallback.
+     */
+    button_image?: ConfigLogo;
+    /**
      * Optional per-instance header branding. Absent → the brand's own
      * header assets (bundled logos and copy).
      */
@@ -72,8 +78,13 @@ export interface LoginContent {
   heading: string;
   /** Empty string hides the subtitle. */
   subtitle: string;
-  /** Same-origin image URLs only (page CSP is `img-src 'self' data: blob:`). */
+  /** Same-origin-or-https image URL pair (page CSP is `img-src 'self' data: blob: https:`). */
   logo?: ConfigLogo;
+  /**
+   * Image replacing the sign-in button's visible content. `button_text`
+   * stays the button's accessible label; the destination never changes.
+   */
+  button_image?: ConfigLogo;
   /** Plain text paragraphs, rendered escaped — no HTML. */
   paragraphs: string[];
   /** HTTP(S) links (any origin); relative hrefs are resolved against the page. */
