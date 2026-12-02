@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "@e-infra/design-system/setup.css";
+@import "@e-infra/design-system/elter_setup.css";
 @source "../../node_modules/@e-infra/design-system/dist";
 
 @custom-variant dark (&:is(.dark *));
@@ -128,6 +129,91 @@ body {
     width: 100%;
     min-height: 100vh;
   }
+}
+
+html[data-theme="elter"] body {
+  background:
+    radial-gradient(
+      ellipse 70% 55% at 0% 0%,
+      color-mix(in srgb, var(--primary) 30%, transparent) 0%,
+      color-mix(in srgb, var(--primary) 9%, transparent) 32%,
+      transparent 68%
+    ),
+    radial-gradient(
+      ellipse 55% 45% at 100% 100%,
+      color-mix(in srgb, var(--primary) 22%, transparent) 0%,
+      color-mix(in srgb, var(--primary) 6%, transparent) 35%,
+      transparent 72%
+    ),
+    linear-gradient(
+      135deg,
+      var(--color-secondary-200) 0%,
+      var(--color-secondary-100) 45%,
+      var(--color-secondary-50) 85%,
+      var(--background) 100%
+    );
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+html[data-theme="elter"].dark body {
+  background:
+    radial-gradient(
+      ellipse 70% 55% at 0% 0%,
+      color-mix(in srgb, var(--primary) 24%, transparent) 0%,
+      color-mix(in srgb, var(--primary) 7%, transparent) 32%,
+      transparent 68%
+    ),
+    radial-gradient(
+      ellipse 55% 45% at 100% 100%,
+      color-mix(in srgb, var(--primary) 18%, transparent) 0%,
+      color-mix(in srgb, var(--primary) 5%, transparent) 35%,
+      transparent 72%
+    ),
+    linear-gradient(
+      135deg,
+      var(--color-secondary-900) 0%,
+      var(--color-secondary-800) 45%,
+      var(--background) 100%
+    );
+  background-attachment: fixed;
+}
+
+html[data-theme="elter"] body::before {
+  content: "";
+  position: fixed;
+  bottom: -6%;
+  right: -3%;
+  width: min(58vh, 520px);
+  height: min(58vh, 520px);
+  background: url("/static/custom-images/eLTER_logo_leaf-1.svg") no-repeat right
+    bottom / contain;
+  opacity: 0.22;
+  pointer-events: none;
+  z-index: 0;
+}
+
+html[data-theme="elter"].dark body::before {
+  opacity: 0.1;
+}
+
+html[data-theme="elter"] #root {
+  position: relative;
+  z-index: 1;
+  height: auto;
+  min-height: 100vh;
+}
+
+@media (max-width: 768px) {
+  html[data-theme="elter"] body::before {
+    width: min(45vh, 320px);
+    height: min(45vh, 320px);
+    opacity: 0.16;
+  }
+}
+
+[data-theme="elter"].elter-login .login-card {
+  @apply bg-surface/90;
 }
 
 @keyframes slideInFade {

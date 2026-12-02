@@ -215,29 +215,12 @@ export function SelectingCardsTabs({
   image,
 }: SelectingCardTabsProps) {
   // Category tab list + labels + image lists all come from the schema slice.
-  const categoryLabels = useMemo(
-    () =>
-      Object.fromEntries(
-        image.categories.map((category) => [category.key, category.name]),
-      ) as Record<string, string>,
-    [image.categories],
-  );
-  const images = useMemo(() => {
-    const byCategory: Record<
-      string,
-      Array<{
-        value: string;
-        name: string;
-        badges?: string[];
-        version?: string;
-      }>
-    > = {};
-    for (const category of image.categories) {
-      byCategory[category.key] = category.images;
-    }
-    return byCategory;
+  const { categoriesByKey, allCategories } = useMemo(() => {
+    const categoriesByKey = Object.fromEntries(
+      image.categories.map((category) => [category.key, category]),
+    );
+    return { categoriesByKey, allCategories: Object.keys(categoriesByKey) };
   }, [image.categories]);
-  const allCategories = Object.keys(images);
   const categories = [
     "all",
     ...allCategories,
@@ -270,8 +253,8 @@ export function SelectingCardsTabs({
     // Get images based on category
     const categoryImages =
       activeCategory === "all"
-        ? allCategories.flatMap((cat) => images[cat] || [])
-        : images[activeCategory] || [];
+        ? allCategories.flatMap((cat) => categoriesByKey[cat].images)
+        : (categoriesByKey[activeCategory]?.images ?? []);
 
     // If no search query, return all images for the category
     if (!searchQuery.trim()) {
@@ -290,7 +273,7 @@ export function SelectingCardsTabs({
         imageValue.includes(query)
       );
     });
-  }, [images, allCategories, activeCategory, searchQuery]);
+  }, [categoriesByKey, allCategories, activeCategory, searchQuery]);
 
   const clearSearch = (): void => {
     setSearchQuery("");
@@ -342,6 +325,7 @@ export function SelectingCardsTabs({
           const isActive = activeCategory === category;
           const isCustomCategory = category === "custom";
           const isAllCategory = category === "all";
+          const categoryConfig = categoriesByKey[category];
           return (
             <Badge
               key={category}
@@ -350,7 +334,11 @@ export function SelectingCardsTabs({
                 "cursor-pointer px-3 py-1 text-xs transition-all duration-200",
                 "bg-surface-raised border-surface-raised text-text",
                 "hover:bg-primary/10 hover:border-primary dark:hover:text-primary-foreground",
-                isCustomCategory && "bg-tertiary dark:text-tertiary-foreground",
+                !isActive &&
+                  (isCustomCategory ||
+                    (!isAllCategory &&
+                      categoryConfig?.accent === "tertiary")) &&
+                  "bg-tertiary text-tertiary-foreground hover:text-text",
                 isActive &&
                   "bg-primary text-primary-foreground shadow-sm hover:bg-primary/90",
               )}
@@ -360,7 +348,7 @@ export function SelectingCardsTabs({
                 ? "Custom Image"
                 : isAllCategory
                   ? "ALL"
-                  : categoryLabels[category] || category}
+                  : (categoryConfig?.name ?? category)}
             </Badge>
           );
         })}

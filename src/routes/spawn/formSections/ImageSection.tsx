@@ -246,7 +246,8 @@ export function ImageSelectionSectionTabs({
               onCheckedChange={handleSshToggle}
               disabled={!isSSHAvailable}
               className={cn(
-                "data-[state=unchecked]:bg-surface-raised dark:data-[state=unchecked]:bg-secondary dark:data-[state=checked]:bg-primary",
+                "data-[state=unchecked]:bg-surface-raised dark:data-[state=unchecked]:bg-secondary",
+                "dark:[:where(html:not([data-theme=elter]))_&]:data-[state=checked]:bg-primary",
                 !isSSHAvailable && "opacity-50 cursor-not-allowed",
               )}
             />

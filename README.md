@@ -77,9 +77,9 @@ Then execute the script with the target namespace:
 
 Options:
 
-- `--target {build_target}` — one of `hub`, `cas`, `c9088`, `elter-ri` (default: `hub`), builds into `dist_{build_target}/`
+- `--target {build_target}` — `hub` (default), `cas`, or `elter-ri` publish the shared `dist_hub/` build. `c9088` is not yet migrated.
 - `--namespace {namespace}` — Kubernetes namespace to apply the ConfigMaps to (required)
-- `--skip-build` — reuse an existing `dist_{build_target}/` instead of building
+- `--skip-build` — reuse the selected target's build output instead of building
 - `--local` — generate ConfigMap YAML files locally (`static-files*.yaml`, git-ignored) instead of applying them to a Kubernetes cluster
 - `--dry-run` — print the kubectl commands without applying any changes
 - `--help` — show usage
@@ -89,6 +89,23 @@ Example:
 ```bash
 ./create_config_maps.sh --target cas --namespace jupyterhub-cas-ns
 ```
+
+### eLTER
+
+- Shared preview: `npm run dev:form`, then open `/spawn.html?instance=elter`.
+  The same `instance=elter` query works on Home and Login.
+- Reference frontend: `npm run dev-elter:home` or `npm run dev-elter:form`.
+- Before deploying `--target elter-ri`, verify that the staging Hub emits
+  `instance.brand: elter` and the `#spawn-options` JSON. Set `accent: tertiary`
+  on the eLTER tool category so its tab uses the eLTER accent. For the
+  delete-only storage card, set `storage.delete_home` to
+  `{ enabled: true, checked_value: "yes", layout: "persistent-home-card", warning: "" }`;
+  leave the separate persistent home picker, MetaCentrum and projects disabled.
+  Keep S3 enabled and supply the per-user image and bucket lists on the Hub.
+  Keep `instance.pages.home.resource_usage` enabled. To show live GPU
+  availability on Spawn, enable both `resources.gpu.enabled` and
+  `resources.gpu.live_status` in spawn options; the GPU metrics service must
+  be available.
 
 ## Creating interface for new instance
 

@@ -510,10 +510,17 @@ export default function StorageSelectionSection({
   // Render
   // ==============================================================================
 
+  const deleteHomeInCard =
+    storage.delete_home.enabled &&
+    storage.delete_home.layout === "persistent-home-card";
+  const standaloneFields = deleteHomeInCard
+    ? fields.filter((field) => field.name !== "delhome")
+    : fields;
+
   return (
     <div className="flex flex-col gap-6">
       {/* Persistent Home Configuration — only when the instance offers it */}
-      {storage.persistent_home.enabled && (
+      {(storage.persistent_home.enabled || deleteHomeInCard) && (
         <SectionContainer>
           <SectionContainer.Header
             icon={<HardDrive className="w-5 h-5 mt-0.5" aria-hidden="true" />}
@@ -526,72 +533,85 @@ export default function StorageSelectionSection({
             </P>
           </SectionContainer.Header>
           <SectionContainer.Content className="px-12">
-            {/* Badge Selector for New/Existing */}
-            <div className="mb-4 space-y-2">
-              <div className="flex flex-wrap gap-2">
-                {PERSISTENT_HOME_OPTIONS.map((option) => {
-                  const isActive = phSelectionType === option.value;
-                  return (
-                    <Badge
-                      key={option.value}
-                      variant={isActive ? "default" : "outline"}
-                      className={cn(
-                        "cursor-pointer px-4 py-2 text-sm transition-all duration-200",
-                        "bg-surface",
-                        "hover:bg-primary/10 hover:border-primary",
-                        isActive &&
-                          "bg-primary text-primary-foreground shadow-sm hover:bg-primary/90",
-                      )}
-                      onClick={() =>
-                        setPhSelectionType(option.value as "new" | "existing")
-                      }
-                    >
-                      {option.label}
-                    </Badge>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* New Home Configuration */}
-            {phSelectionType === "new" && (
-              <div className="space-y-4 pl-4">
-                {/* Inline Warning with Checkbox */}
-                <div className="flex items-start gap-3">
-                  <Switch
-                    id="phCheckId"
-                    checked={checkedErased}
-                    onCheckedChange={handleErase}
-                    className="scale-120 data-[state=unchecked]:bg-surface-raised dark:data-[state=unchecked]:bg-secondary"
-                  />
-                  <div className="flex-1">
-                    <Label htmlFor="phCheckId" className="cursor-pointer">
-                      Erase if home exists
-                    </Label>
+            {storage.persistent_home.enabled && (
+              <>
+                {/* Badge Selector for New/Existing */}
+                <div className="mb-4 space-y-2">
+                  <div className="flex flex-wrap gap-2">
+                    {PERSISTENT_HOME_OPTIONS.map((option) => {
+                      const isActive = phSelectionType === option.value;
+                      return (
+                        <Badge
+                          key={option.value}
+                          variant={isActive ? "default" : "outline"}
+                          className={cn(
+                            "cursor-pointer px-4 py-2 text-sm transition-all duration-200",
+                            "bg-surface",
+                            "hover:bg-primary/10 hover:border-primary",
+                            isActive &&
+                              "bg-primary text-primary-foreground shadow-sm hover:bg-primary/90",
+                          )}
+                          onClick={() =>
+                            setPhSelectionType(
+                              option.value as "new" | "existing",
+                            )
+                          }
+                        >
+                          {option.label}
+                        </Badge>
+                      );
+                    })}
                   </div>
                 </div>
-                {checkedErased && (
-                  <Alert variant="warning" className="mt-2">
-                    <AlertTriangle className="h-4 w-4" />
-                    <span className="text-xs">
-                      Warning: This will erase all existing data in your
-                      persistent home directory!
-                    </span>
-                  </Alert>
+
+                {/* New Home Configuration */}
+                {phSelectionType === "new" && (
+                  <div className="space-y-4 pl-4">
+                    {/* Inline Warning with Checkbox */}
+                    <div className="flex items-start gap-3">
+                      <Switch
+                        id="phCheckId"
+                        checked={checkedErased}
+                        onCheckedChange={handleErase}
+                        className="scale-120 data-[state=unchecked]:bg-surface-raised dark:data-[state=unchecked]:bg-secondary"
+                      />
+                      <div className="flex-1">
+                        <Label htmlFor="phCheckId" className="cursor-pointer">
+                          Erase if home exists
+                        </Label>
+                      </div>
+                    </div>
+                    {checkedErased && (
+                      <Alert variant="warning" className="mt-2">
+                        <AlertTriangle className="h-4 w-4" />
+                        <span className="text-xs">
+                          Warning: This will erase all existing data in your
+                          persistent home directory!
+                        </span>
+                      </Alert>
+                    )}
+                  </div>
                 )}
-              </div>
+                {/* Existing Home Configuration */}
+                {phSelectionType === "existing" && (
+                  <div className="pl-3">
+                    <DropDownMenu
+                      formSelect={handlePersistentHome}
+                      title="Select Persistent Home"
+                      menuOptions={persistentHomeOptions}
+                      defaultOption={defaultOptionPhname}
+                      className="bg-surface"
+                    />
+                  </div>
+                )}
+              </>
             )}
-            {/* Existing Home Configuration */}
-            {phSelectionType === "existing" && (
-              <div className="pl-3">
-                <DropDownMenu
-                  formSelect={handlePersistentHome}
-                  title="Select Persistent Home"
-                  menuOptions={persistentHomeOptions}
-                  defaultOption={defaultOptionPhname}
-                  className="bg-surface"
-                />
-              </div>
+            {deleteHomeInCard && (
+              <GenericFieldBlock
+                fields={fields.filter((field) => field.name === "delhome")}
+                values={fieldValues}
+                onChange={onFieldChange}
+              />
             )}
           </SectionContainer.Content>
         </SectionContainer>
@@ -879,7 +899,7 @@ export default function StorageSelectionSection({
 
       {/* Generic fields of the storage section (incl. delete-home) */}
       <GenericFieldBlock
-        fields={fields}
+        fields={standaloneFields}
         values={fieldValues}
         onChange={onFieldChange}
       />

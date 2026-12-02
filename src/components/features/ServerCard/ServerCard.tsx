@@ -743,7 +743,7 @@ export const EmptyServerCard: React.FC<EmptyServerCardProps> = ({
     >
       <CardContent className="flex flex-col items-center justify-center w-full h-full text-center">
         <SquarePlus
-          className="w-16 h-16 text-border group-hover:text-primary/80 transition-colors duration-200 dark:text-base-500"
+          className="w-16 h-16 text-border group-hover:text-primary/80 transition-colors duration-200 dark:text-base-500 [:where(html[data-theme=elter]:not(.dark))_&]:text-secondary"
           strokeWidth={2}
         />
       </CardContent>

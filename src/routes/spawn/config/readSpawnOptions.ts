@@ -267,6 +267,14 @@ function imageCategories(
       name: nonEmptyString(item.name) ? item.name : item.key,
       images,
     };
+    if (item.accent === "tertiary") {
+      category.accent = item.accent;
+    } else if (item.accent !== undefined) {
+      problems.push({
+        message: `Invalid accent ignored on ${what}.`,
+        blocking: false,
+      });
+    }
     categories.push(category);
   });
   return categories;
@@ -654,9 +662,10 @@ function resolve(wire: SpawnWire | undefined): ResolvedSpawn {
   const deleteHomeLabel = nonEmptyString(deleteHome.label)
     ? deleteHome.label
     : DELETE_HOME_DEFAULTS.label;
-  const deleteHomeWarning = nonEmptyString(deleteHome.warning)
-    ? deleteHome.warning
-    : DELETE_HOME_DEFAULTS.warning;
+  const deleteHomeWarning =
+    typeof deleteHome.warning === "string"
+      ? deleteHome.warning
+      : DELETE_HOME_DEFAULTS.warning;
   if (
     deleteHome.label !== undefined &&
     !nonEmptyString(deleteHome.label) &&
@@ -712,6 +721,10 @@ function resolve(wire: SpawnWire | undefined): ResolvedSpawn {
         enabled: enabled(deleteHome.enabled),
         label: deleteHomeLabel,
         warning: deleteHomeWarning,
+        ...(deleteHome.checked_value === "yes" && { checked_value: "yes" }),
+        ...(deleteHome.layout === "persistent-home-card" && {
+          layout: "persistent-home-card",
+        }),
       },
     },
     resources: {

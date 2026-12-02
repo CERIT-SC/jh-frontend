@@ -4,6 +4,10 @@
  */
 
 import { getInstanceConfig } from "@utils/instanceConfig";
+import { ElterHeader } from "./elter/ElterHeader";
+import { ElterFooter } from "./elter/ElterFooter";
+import { ElterLoginPage } from "./elter/ElterLoginPage";
+import { elterCopy, elterLogos } from "./elter/copy";
 import { OriginHeader } from "./origin/OriginHeader";
 import { OriginFooter } from "./origin/OriginFooter";
 import { OriginLoginPage } from "./origin/OriginLoginPage";
@@ -20,6 +24,16 @@ export const BRANDS: Record<string, BrandDefinition> = {
       Header: OriginHeader,
       Footer: OriginFooter,
       LoginPage: OriginLoginPage,
+    },
+  },
+  elter: {
+    id: "elter",
+    logos: elterLogos,
+    copy: elterCopy,
+    slots: {
+      Header: ElterHeader,
+      Footer: ElterFooter,
+      LoginPage: ElterLoginPage,
     },
   },
 };

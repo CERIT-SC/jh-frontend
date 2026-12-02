@@ -9,9 +9,9 @@ Usage: $0 --namespace <ns> [--target <target>] [--skip-build] [--dry-run] [--loc
 
 Build a hub frontend and publish its static files as Kubernetes ConfigMaps.
 
-Targets share builds: 'hub' and 'cas' both build and publish dist_hub/
-(cas is the first adopter of the shared build); 'elter-ri' builds its own
-dist_elter-ri/. 'c9088' is not yet migrated.
+Targets 'hub', 'cas' and 'elter-ri' build and publish dist_hub/.
+The legacy eLTER frontend remains available for local comparison.
+'c9088' is not yet migrated.
 
 Options:
   --namespace <ns>   Kubernetes namespace to apply ConfigMaps to (required)
@@ -81,20 +81,11 @@ fi
 BASE_DIR="./dist_${BUILD_TARGET}"
 BUILD_SCRIPT="build:${BUILD_TARGET}"
 
-# Target → dist dir / build script mapping (decoupled: cas uses the shared
-# hub build; c9088 is not yet migrated).
+# Config-driven targets use the same build and receive instance config from the Hub.
 case "$BUILD_TARGET" in
-  hub)
+  hub|cas|elter-ri)
     BASE_DIR="./dist_hub"
     BUILD_SCRIPT="build:hub"
-    ;;
-  cas)
-    BASE_DIR="./dist_hub"
-    BUILD_SCRIPT="build:hub"
-    ;;
-  elter-ri)
-    BASE_DIR="./dist_elter-ri"
-    BUILD_SCRIPT="build:elter-ri"
     ;;
   c9088)
     echo "Error: target 'c9088' is not yet migrated to the shared build." >&2

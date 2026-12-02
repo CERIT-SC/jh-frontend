@@ -8,7 +8,7 @@
  * any brand-specific global CSS must be scoped under `[data-theme="<id>"]`.
  */
 
-import type { ComponentType } from "react";
+import type { ComponentType, ReactNode } from "react";
 import type { ConfigLogo } from "@src-types/instanceConfig";
 
 /** Props of the hub header slot. */
@@ -31,6 +31,8 @@ export interface LoginPageProps {
   buttonText: string;
   /** OAuth login URL */
   link: string;
+  /** Shared card with configured content, replacing the brand's default card. */
+  children?: ReactNode;
 }
 
 /** A brand: theme id + assets + copy + structural slot components. */

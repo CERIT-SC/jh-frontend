@@ -55,6 +55,7 @@ export interface BadgeDef {
 export interface ImageCategory {
   key: string;
   name: string;
+  accent?: "tertiary";
   images: ImageEntry[];
 }
 
@@ -109,7 +110,13 @@ export interface SpawnOptions {
       default_endpoint: string;
       console_url: string;
     };
-    delete_home: { enabled: boolean; label: string; warning: string };
+    delete_home: {
+      enabled: boolean;
+      label: string;
+      warning: string;
+      checked_value?: "delete" | "yes";
+      layout?: "persistent-home-card";
+    };
   };
   resources: {
     cpu: { enabled: boolean; options: number[]; default: number };

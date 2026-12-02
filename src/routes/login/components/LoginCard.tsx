@@ -78,7 +78,7 @@ export const LoginCard: React.FC<LoginCardProps> = ({
       <Card
         variant="default"
         animation="translate"
-        className="w-full max-w-lg overflow-hidden border-border/50 bg-surface/80 shadow-xl backdrop-blur-md supports-backdrop-filter:bg-surface/60"
+        className="login-card w-full max-w-lg overflow-hidden border-border/50 bg-surface/80 shadow-xl backdrop-blur-md supports-backdrop-filter:bg-surface/60"
       >
         <CardHeader className="flex flex-col items-center gap-4 pb-2 pt-8">
           {logo && (

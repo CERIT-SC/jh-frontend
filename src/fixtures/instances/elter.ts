@@ -1,20 +1,4 @@
-/**
- * @fileoverview Dev fixture: elter's real configuration expressed in the new
- * schema. DOCUMENTATION ONLY — derived by reading `elter-ri/src/routes/spawn/`
- * (formData.js, StorageSection, buildSpawnPayload) and
- * `elter-ri/src/routes/home/HomePage.tsx`; elter stays on its fork until its
- * migration (Deferred). Not used by any build.
- *
- * Notable deltas vs hub:
- * - an extra leading category `elter` ("eLTER") whose images the backend fills
- *   per request (the "highlighted category" is a deferred schema addition);
- * - `delhome` posts `"yes"` (not `"delete"`) → expressed as a generic field
- *   with `checked_value: "yes"`; elter's block has no warning copy;
- * - brand "elter" (renders the origin brand until the elter brand exists —
- *   expected);
- * - home page keeps GPU indicators + resource usage (elter's HomePage uses
- *   both).
- */
+/** eLTER shared-build preview. The Hub fills tool images and S3 buckets per request. */
 
 import type { SpawnWire } from "@src-types/spawnOptions";
 import type { InstanceConfigWire } from "@src-types/instanceConfig";
@@ -30,10 +14,10 @@ export const elter: InstanceFixture = {
         default: "datasciencenb:26-09-2024",
         categories: [
           {
-            // eLTER tool images are backend-filled per request; the
-            // "highlighted category" concept is a deferred schema addition.
+            // The Hub supplies the eLTER tools available to the user.
             key: "elter",
             name: "eLTER",
+            accent: "tertiary",
             images: [],
           },
           {
@@ -152,48 +136,19 @@ export const elter: InstanceFixture = {
         },
       },
       storage: {
-        persistent_home: { enabled: true, existing: [] },
-        metacentrum: {
-          enabled: true,
-          homes: [
-            { value: "brno12-cerit", name: "brno12-cerit" },
-            { value: "brno11-elixir", name: "brno11-elixir" },
-            { value: "brno14-ceitec", name: "brno14-ceitec" },
-            { value: "brno2", name: "brno2" },
-            { value: "budejovice1", name: "budejovice1" },
-            { value: "du-cesnet", name: "du-cesnet" },
-            { value: "liberec3-tul", name: "liberec3-tul" },
-            { value: "plzen1", name: "plzen1" },
-            { value: "plzen4-ntis", name: "plzen4-ntis" },
-            { value: "praha1", name: "praha1" },
-            { value: "praha2-natur", name: "praha2-natur" },
-            { value: "praha5-elixir", name: "praha5-elixir" },
-            { value: "praha6-fzu", name: "praha6-fzu" },
-            { value: "pruhonice1-ibot", name: "pruhonice1-ibot" },
-            { value: "vestec1-elixir", name: "vestec1-elixir" },
-          ],
-        },
-        projects: { enabled: true },
         s3: {
           enabled: true,
           buckets: [],
           default_endpoint: "https://s3.cloud.e-infra.cz",
           console_url: "https://s3-ui.cloud.e-infra.cz/",
         },
-        // elter's delete-home posts "yes" → a generic field, not the preset.
-        delete_home: { enabled: false },
-      },
-      fields: [
-        {
-          name: "delhome",
-          type: "checkbox",
-          section: "storage",
-          label: "Delete home directory",
+        delete_home: {
+          enabled: true,
           checked_value: "yes",
-          summary_label: "Delete home",
-          persist: false,
+          layout: "persistent-home-card",
+          warning: "",
         },
-      ],
+      },
       resources: {
         cpu: {
           enabled: true,
@@ -236,6 +191,6 @@ export const elter: InstanceFixture = {
   instance: {
     version: 1,
     brand: "elter",
-    pages: { home: { gpu_indicators: true, resource_usage: true } },
+    pages: { home: { resource_usage: true } },
   } satisfies InstanceConfigWire,
 };
