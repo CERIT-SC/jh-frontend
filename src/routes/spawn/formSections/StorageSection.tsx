@@ -181,16 +181,12 @@ export default function StorageSelectionSection({
     [],
   ) as Record<string, string>;
 
-  const persistentHomeOptions = useMemo(() => {
-    const options = getPersistentHomeOptions();
-    if (Array.isArray(options) && options.length > 0) {
-      return options.reduce<Record<string, string>>((acc, option) => {
-        acc[option] = option;
-        return acc;
-      }, {});
-    }
-    return { testing: "testing" };
-  }, []);
+  const persistentHomes = useMemo(getPersistentHomeOptions, []);
+  const hasPersistentHomes = persistentHomes.length > 0;
+  const persistentHomeOptions = useMemo(
+    () => Object.fromEntries(persistentHomes.map((home) => [home, home])),
+    [persistentHomes],
+  );
 
   // Initialize from default form data
   useEffect(() => {
@@ -198,13 +194,11 @@ export default function StorageSelectionSection({
 
     // Persistent Home initialization
     if (defaultFormData.persistentHome) {
-      const text = defaultFormData.persistentHome.type;
-      const selectionType = text === "new" ? "new" : "existing";
+      const selectionType =
+        defaultFormData.persistentHome.type === "existing" && hasPersistentHomes
+          ? "existing"
+          : "new";
       setPhSelectionType(selectionType);
-      onPersistentHomeChange((prev) => ({
-        ...prev,
-        phselection: text,
-      }));
 
       if (defaultFormData.persistentHome.eraseIfExists) {
         setCheckErased(true);
@@ -215,7 +209,7 @@ export default function StorageSelectionSection({
       }
 
       const phname = defaultFormData.persistentHome.selectedHome?.value;
-      if (phname) {
+      if (phname && persistentHomes.includes(phname)) {
         setDefaultOptionPhname([phname, phname]);
         onPersistentHomeChange((prev) => ({
           ...prev,
@@ -539,6 +533,19 @@ export default function StorageSelectionSection({
                 <div className="mb-4 space-y-2">
                   <div className="flex flex-wrap gap-2">
                     {PERSISTENT_HOME_OPTIONS.map((option) => {
+                      if (option.value === "existing" && !hasPersistentHomes) {
+                        return (
+                          <Badge
+                            key={option.value}
+                            variant="outline"
+                            role="button"
+                            aria-disabled="true"
+                            className="cursor-not-allowed px-4 py-2 text-sm text-muted-foreground"
+                          >
+                            No existing homes available
+                          </Badge>
+                        );
+                      }
                       const isActive = phSelectionType === option.value;
                       return (
                         <Badge

@@ -162,7 +162,10 @@ export const hub: InstanceFixture = {
         ssh: { enabled: true },
       },
       storage: {
-        persistent_home: { enabled: true },
+        persistent_home: {
+          enabled: true,
+          existing: ["dev-home", "dev-research-home"],
+        },
         metacentrum: {
           enabled: true,
           homes: [
