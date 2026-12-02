@@ -581,9 +581,11 @@ function HomePage() {
   const isMultiColumn = useMediaQuery("(min-width: 768px)");
   const ServerCardType = isMultiColumn ? ServerCard : ServerCardInline;
 
-  // Memoize sorted server list to avoid re-sorting on every render
+  // Pin the unnamed server first; sort named servers by last activity.
   const sortedSpawners = useMemo(() => {
-    return Object.entries(spawners).sort(([, a], [, b]) => {
+    return Object.entries(spawners).sort(([aName, a], [bName, b]) => {
+      if (aName === "") return bName === "" ? 0 : -1;
+      if (bName === "") return 1;
       if (!a.last_activity) return 1;
       if (!b.last_activity) return -1;
       return (
@@ -597,9 +599,8 @@ function HomePage() {
     <div className="min-h-screen flex flex-col">
       <Alert alerts={alerts} onRemove={removeAlert} />
       <JupyterHubHeader userName={appConfig.userName}></JupyterHubHeader>
-      {/* Same content width + responsive padding as the spawn page's Content
-          (max-w-7xl, px-4 → xl:px-10); `container` alone has no padding. */}
-      <div className="grow mx-auto w-full max-w-7xl px-4 pb-8 md:px-6 lg:px-8 xl:px-10">
+      {/* Match the design system's HeaderContent width and gutters. */}
+      <div className="container mx-auto grow px-4 pb-8">
         {getAnnouncement() && (
           <Announcement
             className="w-full space-y-8 pt-4"
