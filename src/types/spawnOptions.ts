@@ -114,7 +114,6 @@ export interface SpawnOptions {
       enabled: boolean;
       label: string;
       warning: string;
-      checked_value?: "delete" | "yes";
       layout?: "persistent-home-card";
     };
   };

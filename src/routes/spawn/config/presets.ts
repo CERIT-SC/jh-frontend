@@ -1,9 +1,8 @@
 /**
  * @fileoverview Delete-home field preset.
  *
- * `storage.delete_home` uses the generic field primitive. CAS defaults to
- * `"delete"`; backends with the eLTER contract can opt into `"yes"`.
- * Never prefilled from previous `user_options`.
+ * The shared backend accepts `delhome=delete` only. Never prefilled from
+ * previous `user_options`.
  */
 
 import type { GenericField, SpawnOptions } from "@src-types/spawnOptions";
@@ -23,7 +22,7 @@ export function deleteHomeField(
     name: "delhome",
     type: "checkbox",
     section: "storage",
-    checked_value: cfg.checked_value ?? "delete",
+    checked_value: "delete",
     persist: false,
     summary_label: "Delete home",
     label: cfg.label,

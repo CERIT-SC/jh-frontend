@@ -144,7 +144,6 @@ export const elter: InstanceFixture = {
         },
         delete_home: {
           enabled: true,
-          checked_value: "yes",
           layout: "persistent-home-card",
           warning: "",
         },

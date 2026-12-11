@@ -721,7 +721,6 @@ function resolve(wire: SpawnWire | undefined): ResolvedSpawn {
         enabled: enabled(deleteHome.enabled),
         label: deleteHomeLabel,
         warning: deleteHomeWarning,
-        ...(deleteHome.checked_value === "yes" && { checked_value: "yes" }),
         ...(deleteHome.layout === "persistent-home-card" && {
           layout: "persistent-home-card",
         }),

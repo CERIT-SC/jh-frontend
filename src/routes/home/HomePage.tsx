@@ -1,5 +1,4 @@
 import "../../styles/index.css";
-import "./HomePage.css";
 import { JupyterHubApiClient, fetchResourceUsage } from "@api";
 import type { ResourceUsageData } from "@api";
 import { useState, useEffect, useCallback, useRef, useMemo } from "react";
@@ -616,7 +615,7 @@ function HomePage() {
                 My servers
                 <Small
                   className={cn(
-                    "pl-2",
+                    "home-server-count pl-2",
                     maxServers !== null &&
                       namedCount >= maxServers &&
                       maxServers > 0
@@ -645,7 +644,7 @@ function HomePage() {
                       variant={"secondary"}
                       className={cn(
                         "px-4 py-2 text-md justify-center text-center",
-                        "cursor-pointer transition-all duration-200 bg-tertiary border-border",
+                        "home-new-server cursor-pointer transition-all duration-200 bg-tertiary border-border",
                         " hover:border-primary dark:hover:border-primary ",
                       )}
                       onClick={() => setIsAddServerModalOpen(true)}

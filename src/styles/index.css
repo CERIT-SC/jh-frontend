@@ -216,6 +216,33 @@ html[data-theme="elter"] #root {
   @apply bg-surface/90;
 }
 
+/* Preserve the eLTER Home palette while pairing fills with readable text. */
+html[data-theme="elter"] .named-servers {
+  --primary-foreground: var(--secondary-foreground);
+}
+
+html[data-theme="elter"].dark .named-servers {
+  --text-muted: var(--color-base-300);
+}
+
+html[data-theme="elter"] .named-servers .home-new-server {
+  color: var(--tertiary-foreground);
+}
+
+html[data-theme="elter"] .named-servers .home-server-count {
+  color: var(--primary-foreground);
+}
+
+html[data-theme="elter"]
+  .named-servers
+  button.bg-tertiary:not(:disabled):hover {
+  background-color: color-mix(
+    in srgb,
+    var(--tertiary) 90%,
+    var(--secondary-foreground)
+  );
+}
+
 @keyframes slideInFade {
   from {
     opacity: 0;
